@@ -4,6 +4,11 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Histórico anterior a este arquivo: ver commits do repositório e o README.
 
+## [Não publicado]
+
+### Corrigido
+- Limpar a identificação ausente e a prévia ao importar uma análise.
+
 ## [3.1.0] - 2026-10-26
 ### Adicionado
 - Resolução BCB nº 591, de 30/09/2026 (DOU de 01/10/2026), na base regulatória e na
