@@ -2114,8 +2114,10 @@ recLines + "\n\n" +
           classificacao: typeof d.classificacao === "string" ? d.classificacao.slice(0, 40) : "",
           versao: typeof d.versao_matriz === "string" ? d.versao_matriz.slice(0, 40) : ""
         };
-        if (typeof d.cliente === "string") { $("#identCliente").value = d.cliente.slice(0, 80); }
-        if (typeof d.analista === "string") { $("#identAnalista").value = d.analista.slice(0, 80); }
+        $("#identCliente").value = typeof d.cliente === "string" ? d.cliente.slice(0, 80) : "";
+        $("#identAnalista").value = typeof d.analista === "string" ? d.analista.slice(0, 80) : "";
+        lastReport = null;
+        $("#reportOutput").textContent = "Análise importada. Clique em “Gerar relatório” para atualizar a prévia.";
 
         refreshSegments(); updateLive();
         flash("Análise de " + (anterior.data || "data desconhecida") + " carregada (" + lidas + " respostas). O arquivo foi lido no seu navegador.");
