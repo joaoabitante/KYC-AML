@@ -443,8 +443,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .revisao-box { margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: rgba(27,111,208,.09); border: 1px solid var(--blue-500); font-size: .8rem; color: var(--text-soft); line-height: 1.5; }
 .import-label { cursor: pointer; display: inline-flex; align-items: center; }
-.import-label:focus-within { outline: 3px solid var(--blue-500); outline-offset: 2px; }
-#importJson:focus-visible + .import-label, .sr-only:focus + .import-label { outline: 3px solid var(--blue-500); }
+#importJson:focus-visible + .import-label { outline: 3px solid var(--blue-500); outline-offset: 2px; }
 /* Card de sanções */
 .sancoes-card { margin-top: 18px; border-left: 4px solid var(--high-solid); }
 .sancoes-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
@@ -539,7 +538,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
 }
 .ident-field input::placeholder { color: var(--text-mute); }
 .ident-aviso { grid-column: 1 / -1; font-size: .78rem; color: var(--text-soft); line-height: 1.55; margin: 0; }
-@media (max-width: 720px) { .report-ident { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .report-ident { grid-template-columns: minmax(0, 1fr); } .ident-field input { min-width: 0; font-size: max(1rem, 16px); } }
 .reg-fonte { margin-top: 8px; }
 .reg-fonte a { color: var(--blue-500); font-size: .84rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
 .reg-fonte a:hover { color: var(--navy-700); }
@@ -852,8 +851,8 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
           <button id="copyBtn" class="btn btn-ghost btn-sm" type="button">Copiar relatório</button>
           <button id="exportTxt" class="btn btn-ghost btn-sm" type="button">Exportar TXT</button>
           <button id="exportJson" class="btn btn-ghost btn-sm" type="button">Exportar JSON</button>
-          <label for="importJson" class="btn btn-ghost btn-sm import-label">Importar análise (JSON)</label>
           <input id="importJson" type="file" accept="application/json,.json" class="sr-only" />
+          <label for="importJson" class="btn btn-ghost btn-sm import-label">Importar análise (JSON)</label>
           <span id="toolbarMsg" class="toolbar-msg" role="status" aria-live="polite"></span>
         </div>
         <pre id="reportOutput" class="report-output">Preencha a matriz de risco e clique em “Gerar relatório”.</pre>
