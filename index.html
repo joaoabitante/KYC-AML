@@ -813,7 +813,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
 
           <div class="side-actions">
             <button id="genReport" class="btn btn-primary btn-block" type="button">Gerar relatório</button>
-            <button id="clearForm" class="btn btn-ghost btn-block btn-sm" type="button">Limpar respostas</button>
+            <button id="clearForm" class="btn btn-ghost btn-block btn-sm" type="button">Limpar análise completa</button>
             <span id="matrixMsg" class="toolbar-msg" role="status" aria-live="polite"></span>
           </div>
         </aside>
@@ -2074,13 +2074,14 @@ recLines + "\n\n" +
       document.getElementById("relatorio").scrollIntoView({ behavior: "smooth" });
     });
     $("#clearForm").addEventListener("click", function () {
+      if (!window.confirm("Apagar as respostas, as identificações, o relatório e a análise anterior?")) return;
       QUESTIONS.forEach(function (q) { answers[q.id] = null; });
       lastReport = null;
       anterior = null;
       $("#reportOutput").textContent = "Preencha a matriz de risco e clique em “Gerar relatório”.";
       $("#identCliente").value = ""; $("#identAnalista").value = "";
       refreshSegments(); updateLive();
-      flash("Respostas limpas.", "#matrixMsg");
+      flash("Análise limpa.", "#matrixMsg");
     });
 
     /* Importação de análise anterior — FileReader lê o arquivo local,

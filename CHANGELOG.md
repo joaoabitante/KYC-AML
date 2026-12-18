@@ -6,6 +6,8 @@ Histórico anterior a este arquivo: ver commits do repositório e o README.
 
 ## [Não publicado]
 
+- Explica o alcance da limpeza e pede confirmação antes de apagar a análise.
+
 ### Corrigido
 - Limpar a identificação ausente e a prévia ao importar uma análise.
 
