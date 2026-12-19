@@ -9,6 +9,7 @@ Histórico anterior a este arquivo: ver commits do repositório e o README.
 - Explica o alcance da limpeza e pede confirmação antes de apagar a análise.
 
 ### Corrigido
+- Destacar o controle de importação ao receber foco e manter legíveis os campos de identificação no celular.
 - Limpar a identificação ausente e a prévia ao importar uma análise.
 
 ## [3.1.0] - 2026-10-26
