@@ -8,6 +8,13 @@ Histórico anterior a este arquivo: ver commits do repositório e o README.
 
 - Explica o alcance da limpeza e pede confirmação antes de apagar a análise.
 
+### Alterado
+- Listas do GAFI atualizadas para a plenária de 28 a 30/10/2026. Saem do
+  monitoramento reforçado Bulgária, Costa do Marfim, Mônaco e República Democrática
+  do Congo; não há entrada nova, e a lista passa de 22 para 18 jurisdições. A
+  chamada para ação segue com Coreia do Norte, Irã e Mianmar. Fonte:
+  https://www.fatf-gafi.org/en/publications/High-risk-and-other-monitored-jurisdictions/increased-monitoring-october-2026.html
+
 ### Corrigido
 - Limpar a identificação ausente e a prévia ao importar uma análise.
 
