@@ -181,7 +181,7 @@ O GAFI republica as listas três vezes por ano (plenárias de fevereiro, junho e
 embarcado com a fonte oficial. Ele não altera o site sozinho, de propósito: lista regulatória não entra no ar sem
 revisão humana e conferência em segunda fonte.
 
-Lista embarcada atualmente: plenária de 17 a 19/06/2026 (declarações datadas de 19/06/2026), conferida em 24/07/2026.
+Lista embarcada atualmente: plenária de 28 a 30/10/2026 (declarações datadas de 30/10/2026), conferida em 22/12/2026.
 
 ## Privacidade e LGPD
 
