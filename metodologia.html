@@ -646,12 +646,56 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
 [data-theme="dark"] .fontes-lista a { color: var(--blue-400); }
 [data-theme="dark"] .fontes-lista a:hover { color: #8fc0f5; }
   .main-nav a.nav-atual { background: var(--surface-2); color: var(--text); font-weight: 700; }
-  </style>
+
+/* Navegação compacta, contraste e foco */
+:root{--link:#11559e;--text-mute:#4b5c75}
+[data-theme=dark]{--link:#90c9ff;--text-mute:#b0c0d6}
+main a:not(.btn),footer a:not(.btn){color:var(--link)!important;text-decoration:underline;text-underline-offset:.18em}
+main a:not(.btn):hover{ text-decoration-thickness:2px }
+.noscript-note{margin:24px auto;max-width:900px}
+.noscript-note p{margin-top:6px}
+.card.space{margin-top:22px}
+p.voltar-end{margin:26px 0 0}
+#scoreProgress,#sideProgress{width:0}
+.theme-toggle,.menu-button{min-height:44px;min-width:44px}
+.menu-button{display:none;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-weight:600;border-radius:10px;padding:8px 12px}
+.site-header :focus-visible, :focus-visible, .import-label:has(+input:focus-visible){outline:3px solid var(--link);outline-offset:3px}
+.hero a:focus-visible{outline-color:white}
+.hero h1 .grad{white-space:nowrap}.gafi-panel summary,.q-weight,.reg-tag,.check-card .check-tag{color:var(--link)!important}.check-card{opacity:1}.check-card:not(.is-aplicavel){border-style:dashed}
+@media(min-width:1191px){.main-nav{display:grid;grid-template-columns:repeat(6,1fr);text-align:center}.brand{min-width:220px}.brand-mark{flex-shrink:0}}
+.hero h1{letter-spacing:-.04em}
+.hero-copy p{max-width:52ch}
+.hero-badges li{font-size:.87rem}
+.hero-badges li:before{content:'✓';margin-right:6px;color:#82e6c5}
+.hero-gauge .card-mini-title,.hero-gauge .gauge-max{color:var(--text-soft)}
+@media screen and (max-width:1190px){
+ .header-inner{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px}
+ .brand{margin-right:auto;min-width:0}
+ .brand-sub{display:none}
+ .menu-button:not([hidden]){display:block}
+ .menu-button[aria-expanded=false]+.main-nav{display:none}
+ .header-inner .main-nav{order:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;overflow-y:auto;max-height:60vh;gap:3px}
+ .header-inner .main-nav a{padding:11px 6px;white-space:normal;min-height:44px}
+ .hero{padding-block:34px}
+ .hero-inner{gap:24px}
+ html{scroll-padding-top:80px}
+}
+@media screen and (max-width:440px){
+ .header-inner .brand{gap:6px}
+ .brand-title{font-size:.9rem}
+ .brand-mark{width:32px;height:32px}
+ .menu-button{font-size:.88rem;padding:6px 9px}
+ .hero-actions{display:grid;grid-template-columns:1fr}
+ .hero-actions a{justify-content:center}
+ .hero-badges{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <noscript>
-    <div class="disclaimer card" role="note" style="margin:24px auto;max-width:900px">
+    <div class="disclaimer card noscript-note" role="note">
       <strong>JavaScript desativado</strong>
       <p>Esta página é texto estático: a metodologia, as tabelas e as fontes continuam
       inteiramente legíveis sem JavaScript. A única função que depende dele é o botão de
@@ -675,7 +719,8 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         </div>
       </div>
 
-      <nav class="main-nav" aria-label="Navegação principal">
+      <button type="button" class="menu-button" hidden aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav id="menu-principal" class="main-nav" aria-label="Navegação principal">
         <a href="index.html#dashboard">Painel</a>
         <a href="index.html#matriz">Matriz</a>
         <a href="metodologia.html" aria-current="page" class="nav-atual">Metodologia</a>
@@ -689,7 +734,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         <a href="index.html#sobre">Autor</a>
       </nav>
 
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Alternar modo escuro">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Modo escuro">
         <span class="theme-icon theme-icon-light" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </span>
@@ -706,15 +751,15 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
       <p class="voltar"><a href="index.html">← Voltar para a matriz de risco</a></p>
 
       <div class="section-head">
-        <h2>Como esta matriz foi construída</h2>
+        <h1>Como esta matriz foi construída</h1>
         <p class="section-desc">A fundamentação dos nove fatores, dos pesos, das faixas e das regras de sobreposição. Publicada para que qualquer pessoa possa conferir, discordar e ajustar. Normas citadas conferidas nos textos oficiais em 24/07/2026.</p>
       </div>
 
       <div class="card">
-        <h3>O que a matriz é</h3>
+        <h2>O que a matriz é</h2>
         <p>Uma soma ponderada de nove fatores binários. Cada fator marcado como "de risco" acrescenta seu peso ao escore; o total máximo é 110 pontos. Depois da soma, quatro regras de sobreposição podem elevar a classificação final. O resultado é uma triagem preliminar: serve para ordenar clientes por prioridade de diligência e para registrar por escrito o raciocínio que levou àquela classificação.</p>
 
-        <h3 class="sub-h3">O que a matriz não é</h3>
+        <h2 class="sub-h3">O que a matriz não é</h2>
         <ul class="lista-meto">
           <li><strong>Não é modelo estatístico.</strong> Os pesos não vieram de regressão, de escoragem nem de qualquer estimativa a partir de dados. São julgamento profissional ancorado em norma e em tipologia reconhecida.</li>
           <li><strong>Não foi validada contra base de casos reais.</strong> Não existe aqui taxa de acerto, falso positivo ou falso negativo medida contra casos confirmados de lavagem. Quem apresentar esta matriz como validada estará dizendo mais do que ela sustenta.</li>
@@ -724,11 +769,11 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         <p class="nota-meto">Uma observação sobre a origem das normas citadas: a Circular BCB nº 3.978/2020 obriga instituições autorizadas a funcionar pelo Banco Central, não profissionais da contabilidade. Ela é usada aqui como referência técnica por ser a norma brasileira de PLD/FT com maior detalhamento de procedimento. Para contadores e organizações contábeis, a norma vinculante é a Resolução CFC nº 1.721/2024.</p>
       </div>
 
-      <div class="card" style="margin-top:22px">
-        <h3>Os nove fatores e a justificativa de cada peso</h3>
+      <div class="card space">
+        <h2>Os nove fatores e a justificativa de cada peso</h2>
         <p class="sub-desc">Ordenados do maior para o menor peso. Onde a escolha do número é arbitrária, está dito que é arbitrária.</p>
 
-        <div class="tabela-scroll">
+        <div class="tabela-scroll" tabindex="0" >
           <table class="tab-meto tab-meto-fatores">
             <caption>Os nove fatores da matriz, na versão 2.0, conferidos peso por peso contra o código da ferramenta. Soma dos pesos: 110 pontos. Fator invertido: em "origem dos recursos", a resposta de risco é NÃO.</caption>
             <thead>
@@ -791,11 +836,11 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         <p class="nota-meto">Uma ressalva sobre a aritmética: os pesos formam uma <strong>escala ordinal tratada como se fosse cardinal</strong>. Dizer que PEP "vale duas vezes e meia" empresa recém-criada não tem respaldo empírico. O que tem respaldo é a ordem dos fatores e a distância aproximada entre os blocos — 20, depois 15, depois 12, depois 10, depois 8.</p>
       </div>
 
-      <div class="card" style="margin-top:22px">
-        <h3>As três faixas e o que fazer em cada uma</h3>
+      <div class="card space">
+        <h2>As três faixas e o que fazer em cada uma</h2>
         <p class="sub-desc">Os cortes em 30 e 60 pontos são recorte didático, não resultado de calibragem contra dados. Correspondem a cerca de 27% e 55% do máximo de 110.</p>
 
-        <div class="tabela-scroll">
+        <div class="tabela-scroll" tabindex="0" >
           <table class="tab-meto tab-meto-faixas">
             <caption>As três faixas de classificação e a diligência esperada em cada uma, em termos práticos. Os limites de pontuação correspondem aos cortes efetivamente aplicados pela ferramenta.</caption>
             <thead>
@@ -822,11 +867,11 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         </div>
       </div>
 
-      <div class="card" style="margin-top:22px">
-        <h3>As quatro regras de sobreposição</h3>
+      <div class="card space">
+        <h2>As quatro regras de sobreposição</h2>
         <p class="sub-desc">A soma é linear: ela não captura a interação entre fatores nem a obrigação normativa que independe de escore. Duas condições que, somadas, dariam 30 pontos podem descrever um cenário que a norma trata como de alto risco. Por isso estas regras impõem um piso à classificação, qualquer que seja o total apurado.</p>
 
-        <div class="tabela-scroll">
+        <div class="tabela-scroll" tabindex="0" >
           <table class="tab-meto tab-meto-regras">
             <caption>As quatro regras de sobreposição em vigor na versão 2.0, conferidas uma a uma contra o código da ferramenta. Cada regra estabelece um piso: ela pode elevar a classificação, nunca reduzi-la.</caption>
             <thead>
@@ -862,8 +907,8 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         </div>
       </div>
 
-      <div class="card" style="margin-top:22px">
-        <h3>Limitações conhecidas</h3>
+      <div class="card space">
+        <h2>Limitações conhecidas</h2>
         <ul class="lista-meto">
           <li><strong>Um modelo só não serve a três públicos diferentes.</strong> O escritório contábil responde à Resolução CFC nº 1.721/2024, que alcança apenas as operações listadas no seu art. 2º — imóveis, estabelecimentos, participações societárias, gestão de fundos e ativos, contas, criação e gestão de sociedades e estruturas análogas, operações financeiras, societárias e imobiliárias, e direitos sobre contratos desportivos ou artísticos. A fintech supervisionada responde à Circular BCB nº 3.978/2020. A PSAV responde à Lei nº 14.478/2022, à Resolução BCB nº 520/2025 e às normas que a acompanham (Resoluções BCB nº 519 e 521, de 2025) — estas três em vigor desde 02/02/2026. Os fatores e os pesos deveriam refletir essa diferença, e aqui não refletem.</li>
           <li><strong>As perguntas são binárias.</strong> Não distinguem PEP nacional de estrangeiro, nem jurisdição sob monitoramento reforçado de jurisdição sob chamado para ação — o GAFI trata as duas listas de forma diferente, e a segunda admite contramedidas.</li>
@@ -872,13 +917,13 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
           <li><strong>Valor e volume não entram na conta.</strong> Uma operação de R$ 10 mil e uma de R$ 10 milhões marcam o mesmo ponto.</li>
         </ul>
 
-        <h3 class="sub-h3">Convite a calibrar</h3>
+        <h2 class="sub-h3">Convite a calibrar</h2>
         <p>Trate os pesos como ponto de partida, não como resultado. Ajuste-os à sua avaliação interna de risco, mexa nos cortes das faixas, acrescente os fatores que a sua carteira exige e remova os que não se aplicam. Calibre por porte, por produto e por clientela: o escritório com dez clientes locais e a fintech com cem mil contas não têm por que usar a mesma escala, e a Resolução CFC nº 1.721/2024 diz exatamente isso no art. 5º, ao exigir que política, procedimentos e controles internos sejam compatíveis com o porte, o volume e o escopo dos trabalhos.</p>
         <p class="nota-meto">Uma condição: <strong>documente por escrito por que cada peso é aquele</strong>. Não é preciosismo. A Circular BCB nº 3.978/2020 manda que os critérios por categoria de risco constem do manual de procedimentos (art. 22), que o valor de referência de participação societária seja justificado e documentado (art. 25, § 2º) e que a avaliação interna de risco seja documentada, aprovada e revisada a cada dois anos (art. 12). O Guia ABR anexo à Resolução CFC nº 1.721/2024 pede o registro das avaliações de risco, estratégias, políticas e procedimentos. Uma matriz sem justificativa escrita é indefensável em fiscalização — foi para não incorrer no próprio defeito que esta página existe.</p>
       </div>
 
-      <div class="card" style="margin-top:22px">
-        <h3>Fontes oficiais conferidas</h3>
+      <div class="card space">
+        <h2>Fontes oficiais conferidas</h2>
         <p class="sub-desc">Cada norma citada nesta página foi lida no texto publicado pelo próprio órgão emissor, em 24/07/2026. Os links abrem em nova aba e apontam direto para a fonte oficial.</p>
         <ul class="fontes-lista">
           <li><a href="https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50905/Circ_3978_v5_P.pdf" target="_blank" rel="noopener noreferrer">Circular BCB nº 3.978/2020 — texto consolidado (v5)</a> · Banco Central do Brasil. Base dos artigos 10, 12, 18, 19, 21, 22, 23, 24, 25, 30, 33, 34, 35, 36 e 39 citados acima.</li>
@@ -890,17 +935,17 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         </ul>
       </div>
 
-      <div class="card" style="margin-top:22px">
-        <h3>Versão</h3>
+      <div class="card space">
+        <h2>Versão</h2>
         <p><strong>Matriz 2.0 — 24/07/2026.</strong> Nove fatores, máximo de 110 pontos, quatro regras de sobreposição, faixas com corte em 30 e 60. Os pesos e as regras descritos nesta página foram conferidos, um a um, contra o código que roda na ferramenta. As normas citadas foram conferidas nos textos oficiais em 24/07/2026. Qualquer mudança de peso, de faixa ou de fator gera nova versão. A versão utilizada é registrada no relatório gerado e no arquivo JSON exportado, para que uma análise feita hoje continue auditável depois que a matriz mudar.</p>
       </div>
 
-      <div class="disclaimer card" role="note">
+      <div class="disclaimer card noscript-note" role="note">
         <strong>⚠️ Aviso jurídico</strong>
         <p>Esta página e a ferramenta a que ela se refere têm finalidade exclusivamente educacional. Não substituem análise jurídica, regulatória, contábil ou de compliance, nem dispensam profissional habilitado. O resultado da matriz <strong>não gera, não substitui e não dispensa a comunicação obrigatória ao Coaf</strong>, que decorre das hipóteses previstas em norma e independe da faixa de risco apontada aqui. As normas citadas podem ser atualizadas ou revogadas a qualquer tempo: antes de decidir, consulte a fonte oficial.</p>
       </div>
 
-      <p class="voltar" style="margin:26px 0 0"><a href="index.html">← Voltar para a matriz de risco</a></p>
+      <p class="voltar voltar-end"><a href="index.html">← Voltar para a matriz de risco</a></p>
 
     </section>
   </main>
@@ -936,5 +981,24 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
   });
 })();
   </script>
+<script>
+(function(){
+  const btn=document.querySelector('.menu-button');
+  const nav=document.querySelector('.main-nav');
+  const theme=document.getElementById('themeToggle');
+  function sync(){theme.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));}
+  sync();
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  btn.hidden=false;
+  function expanded(){return btn.getAttribute('aria-expanded')==='true';}
+  function close(){btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',String(!expanded())));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && expanded()){close();btn.focus();}
+  });
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))close();});
+  document.addEventListener('focusin',e=>{if(!e.target.closest('.site-header'))close();});
+})();
+</script>
 </body>
 </html>

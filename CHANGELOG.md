@@ -6,6 +6,8 @@ Histórico anterior a este arquivo: ver commits do repositório e o README.
 
 ## [Não publicado]
 
+- Melhora menu móvel, contraste, títulos e foco. Rejeita importações sem respostas válidas e aplica CSP com hashes nas quatro páginas.
+
 - Explica o alcance da limpeza e pede confirmação antes de apagar a análise.
 
 ### Alterado
