@@ -637,12 +637,56 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
   @page { margin: 14mm; }
 }
 
-  </style>
+
+/* Navegação compacta, contraste e foco */
+:root{--link:#11559e;--text-mute:#4b5c75}
+[data-theme=dark]{--link:#90c9ff;--text-mute:#b0c0d6}
+main a:not(.btn),footer a:not(.btn){color:var(--link)!important;text-decoration:underline;text-underline-offset:.18em}
+main a:not(.btn):hover{ text-decoration-thickness:2px }
+.noscript-note{margin:24px auto;max-width:900px}
+.noscript-note p{margin-top:6px}
+.card.space{margin-top:22px}
+p.voltar-end{margin:26px 0 0}
+#scoreProgress,#sideProgress{width:0}
+.theme-toggle,.menu-button{min-height:44px;min-width:44px}
+.menu-button{display:none;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-weight:600;border-radius:10px;padding:8px 12px}
+.site-header :focus-visible, :focus-visible, .import-label:has(+input:focus-visible){outline:3px solid var(--link);outline-offset:3px}
+.hero a:focus-visible{outline-color:white}
+.hero h1 .grad{white-space:nowrap}.gafi-panel summary,.q-weight,.reg-tag,.check-card .check-tag{color:var(--link)!important}.check-card{opacity:1}.check-card:not(.is-aplicavel){border-style:dashed}
+@media(min-width:1191px){.main-nav{display:grid;grid-template-columns:repeat(6,1fr);text-align:center}.brand{min-width:220px}.brand-mark{flex-shrink:0}}
+.hero h1{letter-spacing:-.04em}
+.hero-copy p{max-width:52ch}
+.hero-badges li{font-size:.87rem}
+.hero-badges li:before{content:'✓';margin-right:6px;color:#82e6c5}
+.hero-gauge .card-mini-title,.hero-gauge .gauge-max{color:var(--text-soft)}
+@media screen and (max-width:1190px){
+ .header-inner{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px}
+ .brand{margin-right:auto;min-width:0}
+ .brand-sub{display:none}
+ .menu-button:not([hidden]){display:block}
+ .menu-button[aria-expanded=false]+.main-nav{display:none}
+ .header-inner .main-nav{order:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;overflow-y:auto;max-height:60vh;gap:3px}
+ .header-inner .main-nav a{padding:11px 6px;white-space:normal;min-height:44px}
+ .hero{padding-block:34px}
+ .hero-inner{gap:24px}
+ html{scroll-padding-top:80px}
+}
+@media screen and (max-width:440px){
+ .header-inner .brand{gap:6px}
+ .brand-title{font-size:.9rem}
+ .brand-mark{width:32px;height:32px}
+ .menu-button{font-size:.88rem;padding:6px 9px}
+ .hero-actions{display:grid;grid-template-columns:1fr}
+ .hero-actions a{justify-content:center}
+ .hero-badges{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#matriz">Pular para a matriz de risco</a>
   <noscript>
-    <div class="disclaimer card" role="note" style="margin:24px auto;max-width:900px">
+    <div class="disclaimer card noscript-note" role="note">
       <strong>JavaScript desativado</strong>
       <p>A matriz de risco é calculada inteiramente no seu navegador, por JavaScript — é assim que
       nenhum dado seu precisa ser enviado a um servidor. Com o JavaScript desativado, o conteúdo
@@ -666,7 +710,8 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         </div>
       </div>
 
-      <nav class="main-nav" aria-label="Navegação principal">
+      <button type="button" class="menu-button" hidden aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav id="menu-principal" class="main-nav" aria-label="Navegação principal">
         <a href="#dashboard">Painel</a>
         <a href="#matriz">Matriz</a>
         <a href="#relatorio">Relatório</a>
@@ -681,7 +726,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         <a href="#atualizacoes">Atualizações</a>
       </nav>
 
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Alternar modo escuro">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Modo escuro">
         <span class="theme-icon theme-icon-light" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </span>
@@ -693,26 +738,25 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
   </header>
 
   <!-- ================= HERO ================= -->
-  <section class="hero">
+  <section class="hero" aria-label="Análise de risco">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="pill">Privacy by Design · 100% no navegador</span>
-        <h1>Análise preliminar de risco <span class="grad">AML / KYC</span> para o mercado brasileiro</h1>
-        <p>Uma matriz de risco educacional para contadores, fintechs, VASPs e profissionais de compliance.
-        Nenhum dado pessoal é coletado, transmitido ou armazenado. Tudo roda localmente, sem backend, sem login, sem cookies.</p>
+        <span class="pill">Matriz educacional · 9 perguntas</span>
+        <h1>Análise de risco <span class="grad">AML / KYC</span></h1>
+        <p>Responda a nove perguntas sobre um cliente ou uma operação. Veja a classificação preliminar, entenda os fatores de risco e gere um relatório no seu navegador.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#matriz">Iniciar análise</a>
           <a class="btn btn-ghost" href="#educacao">Entender conceitos</a>
         </div>
         <ul class="hero-badges">
-          <li>🔒 Sem CPF, nome ou documentos</li>
-          <li>🛰️ Sem API externa</li>
-          <li>📴 Roda inteiro no seu navegador</li>
+          <li>Sem cadastro</li>
+          <li>Sem envio de dados</li>
+          <li>Sem cookies</li>
         </ul>
       </div>
 
       <div class="hero-gauge card">
-        <p class="card-mini-title">Indicador de risco em tempo real</p>
+        <p class="card-mini-title">Pontuação da análise</p>
         <canvas id="gaugeCanvas" width="300" height="190" role="img" aria-label="Medidor de risco"></canvas>
         <div class="gauge-readout">
           <span id="gaugeScore" class="gauge-score">0</span>
@@ -720,7 +764,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         </div>
         <span id="gaugeBadge" class="risk-badge risk-pending">Aguardando respostas</span>
         <div class="progress-wrap" aria-hidden="true">
-          <div id="scoreProgress" class="progress-bar" style="width:0%"></div>
+          <div id="scoreProgress" class="progress-bar"></div>
         </div>
       </div>
     </div>
@@ -779,7 +823,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
     </section>
 
     <!-- ================= MATRIZ ================= -->
-    <section id="matriz" class="section">
+    <section id="matriz" tabindex="-1" class="section">
       <div class="section-head">
         <h2>Matriz de risco AML / KYC</h2>
         <p class="section-desc">Cada fator possui um peso. O score é calculado automaticamente conforme você responde. Selecione a resposta que melhor descreve o cliente ou a operação. Os pesos, as faixas e as regras de sobreposição estão explicados e fundamentados em <a href="metodologia.html">como esta matriz foi construída</a>.</p>
@@ -795,7 +839,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
             <span class="side-score-max">/ 110 pontos</span>
           </div>
           <span id="sideBadge" class="risk-badge risk-pending">Aguardando respostas</span>
-          <div class="progress-wrap"><div id="sideProgress" class="progress-bar" style="width:0%"></div></div>
+          <div class="progress-wrap"><div id="sideProgress" class="progress-bar"></div></div>
 
           <p id="matrixProgress" class="matrix-progress" role="status" aria-live="polite">Respondidas 0 de 9 — a classificação só é emitida com a matriz completa.</p>
           <p id="revisaoBox" class="revisao-box" role="note" hidden></p>
@@ -821,7 +865,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
     </section>
 
     <!-- ================= RELATÓRIO ================= -->
-    <section id="relatorio" class="section">
+    <section id="relatorio" tabindex="-1" class="section">
       <div class="section-head">
         <h2>Relatório de análise</h2>
         <p class="section-desc">Documento gerado automaticamente a partir das respostas. Contém data, score, classificação, fatores de risco e recomendações de diligência.</p>
@@ -980,7 +1024,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; }
         <p><strong>Esta ferramenta não consulta listas de sanções.</strong> Ela não verifica as listas do Conselho de Segurança da ONU, a lista pública de pessoas e entidades com ativos indisponíveis mantida pelo Departamento de Recuperação de Ativos e Cooperação Jurídica Internacional do Ministério da Justiça (art. 16 do Decreto nº 9.825/2019), a lista da OFAC nem qualquer outra, e o resultado exibido aqui não substitui essa checagem. A triagem em listas restritivas tem de ser feita à parte, na admissão do cliente e periodicamente, com fonte atualizada e registro do que foi consultado e quando.</p>
       </div>
 
-      <div class="disclaimer card" role="note" id="aviso-juridico">
+      <div class="disclaimer card noscript-note" role="note" id="aviso-juridico">
         <strong>⚠️ Aviso jurídico</strong>
         <p>Esta ferramenta possui finalidade exclusivamente educacional e não substitui análise jurídica, regulatória, contábil ou de compliance. <strong>Ela não gera, não substitui e não dispensa a comunicação obrigatória ao Coaf</strong>, que deve ser feita pelos canais oficiais sempre que houver operação suspeita — independentemente da faixa de risco indicada aqui. As referências normativas podem ser atualizadas ou revogadas: consulte sempre as fontes oficiais e profissionais habilitados.</p>
       </div>
@@ -2070,7 +2114,8 @@ recLines + "\n\n" +
 
     $("#genReport").addEventListener("click", function () {
       buildReport();
-      document.getElementById("relatorio").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("relatorio").focus({preventScroll:true});
+      document.getElementById("relatorio").scrollIntoView({ behavior: "auto" });
     });
     $("#clearForm").addEventListener("click", function () {
       if (!window.confirm("Apagar as respostas, as identificações, o relatório e a análise anterior?")) return;
@@ -2101,6 +2146,11 @@ recLines + "\n\n" +
           ev.target.value = ""; return;
         }
 
+        if (typeof d.respostas !== "object" || Array.isArray(d.respostas) ||
+            !QUESTIONS.some(function(q){return typeof d.respostas[q.id] === "boolean";})) {
+          flash("Arquivo sem respostas reconhecidas. A análise atual foi mantida.");
+          ev.target.value = ""; return;
+        }
         var lidas = 0;
         QUESTIONS.forEach(function (q) {
           var v = d.respostas[q.id];
@@ -2121,7 +2171,7 @@ recLines + "\n\n" +
 
         refreshSegments(); updateLive();
         flash("Análise de " + (anterior.data || "data desconhecida") + " carregada (" + lidas + " respostas). O arquivo foi lido no seu navegador.");
-        document.getElementById("matriz").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("matriz").scrollIntoView({ behavior: "auto" });
         ev.target.value = "";
       };
       fr.readAsText(f);
@@ -2171,5 +2221,24 @@ recLines + "\n\n" +
 })();
 
   </script>
+<script>
+(function(){
+  const btn=document.querySelector('.menu-button');
+  const nav=document.querySelector('.main-nav');
+  const theme=document.getElementById('themeToggle');
+  function sync(){theme.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));}
+  sync();
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  btn.hidden=false;
+  function expanded(){return btn.getAttribute('aria-expanded')==='true';}
+  function close(){btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',String(!expanded())));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && expanded()){close();btn.focus();}
+  });
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))close();});
+  document.addEventListener('focusin',e=>{if(!e.target.closest('.site-header'))close();});
+})();
+</script>
 </body>
 </html>

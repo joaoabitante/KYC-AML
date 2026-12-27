@@ -230,3 +230,7 @@ A licença cobre o código. O conteúdo normativo é referência educacional: co
 **João Carlos Bueno Abitante** — Contador, CRC-SP 320961/O-4.
 
 Apoio voluntário ao projeto: https://livetip.gg/libertcontador
+
+## Segurança das páginas
+
+Após editar scripts ou estilos embutidos, execute `python recalcular_csp.py` na raiz e inclua a atualização do vercel.json no commit.
