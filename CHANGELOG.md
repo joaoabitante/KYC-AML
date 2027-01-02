@@ -34,6 +34,7 @@ Histórico anterior a este arquivo: ver commits do repositório e o README.
   https://www.fatf-gafi.org/en/publications/High-risk-and-other-monitored-jurisdictions/increased-monitoring-october-2026.html
 
 ### Corrigido
+- Destacar o controle de importação ao receber foco e manter legíveis os campos de identificação no celular.
 - Limpar a identificação ausente e a prévia ao importar uma análise.
 
 ## [3.1.0] - 2026-10-26
